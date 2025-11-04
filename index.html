@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Online Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fdf6f0; /* Soft cream background */
+      color: #4e342e;
+    }
+
+    header {
+      background-color: #fdebd3;
+      padding: 20px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 36px;
+      color: #8b4513;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 50px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #4e342e;
+      font-size: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #b97a57;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background-color: #fff7f0;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      color: #4e342e;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #6d4c41;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 60px 80px;
+    }
+
+    .product-card {
+      background-color: #fffaf6;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin: 20px 0 10px;
+      color: #4e342e;
+      font-size: 22px;
+    }
+
+    .product-card p {
+      color: #6d4c41;
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .order-btn, .track-btn {
+      background-color: #d8a47f;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover, .track-btn:hover {
+      background-color: #b97a57;
+    }
+
+    .order-message {
+      text-align: center;
+      padding: 30px;
+      font-size: 22px;
+      color: #2e7d32;
+      font-weight: 600;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .tracking-message {
+      text-align: center;
+      padding: 20px;
+      font-size: 20px;
+      color: #4e342e;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background-color: #fdebd3;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      color: #4e342e;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShopEase</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Shop Smart, Live Better</h1>
+    <p>Browse, order, and enjoy doorstep delivery with one click.</p>
+  </section>
+
+  <section class="products">
+    <div class="product-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.RWeRn0ns6owRXMP0tsmPhgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Smartphone">
+      <h3>Smartphone</h3>
+      <p>Powerful, sleek, and built for multitasking.</p>
+      <button class="order-btn" onclick="placeOrder('Smartphone')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Laptop">
+      <h3>Laptop</h3>
+      <p>Performance that keeps up with your passion.</p>
+      <button class="order-btn" onclick="placeOrder('Laptop')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://www.androidauthority.com/wp-content/uploads/2023/10/samsung-galaxy-tab-s9-fe-plus-display-on-stand.jpg" alt="Tablet">
+      <h3>Tablet</h3>
+      <p>Perfect for every tap on your tab.</p>
+      <button class="order-btn" onclick="placeOrder('Tablet')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://th.bing.com/th/id/OIP.pvaItcX7Fo3LuTY6hpdkvQHaEK?w=280&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Smart Watch">
+      <h3>Smart Watch</h3>
+      <p>Stay connected in style, wherever you go.</p>
+      <button class="order-btn" onclick="placeOrder('Smart Watch')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcGYtczczLXBhaS0xNTgta2FuYXRlLTAxLW1vY2t1cF8xLmpwZw.jpg" alt="Headphones">
+      <h3>Headphones</h3>
+      <p>Pure sound, pure style, pure freedom.</p>
+      <button class="order-btn" onclick="placeOrder('Headphones')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://th.bing.com/th/id/OIP.C1cnyGyvC-JVVBaAugUF1gHaDt?w=329&h=174&c=7&r=0&o=7&pid=1.7&rm=3" alt="Alexa">
+      <h3>Alexa</h3>
+      <p>Say it, and Alexa makes it happen.</p>
+      <button class="order-btn" onclick="placeOrder('Alexa')">Order Now</button>
+    </div>
+  </section>
+
+  <!-- Order Message -->
+  <div class="order-message" id="orderMessage"></div>
+  <div style="text-align:center;">
+    <button class="track-btn" id="trackBtn" style="display:none;" onclick="trackOrder()">Track Order</button>
+  </div>
+  <div class="tracking-message" id="trackingMessage"></div>
+
+  <footer>
+    <p>© 2025 ShopEase. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function placeOrder(productName) {
+      const messageDiv = document.getElementById("orderMessage");
+      const trackBtn = document.getElementById("trackBtn");
+      const trackingMessage = document.getElementById("trackingMessage");
+
+      trackingMessage.style.display = "none"; // reset
+      messageDiv.style.display = "block";
+      messageDiv.innerHTML = 🎉 Your order for <strong>${productName}</strong> has been placed successfully!;
+      trackBtn.style.display = "inline-block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function trackOrder() {
+      const trackingMessage = document.getElementById("trackingMessage");
+      trackingMessage.style.display = "block";
+      trackingMessage.innerHTML = "🚚 Your order is on the way and will be delivered soon!";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
